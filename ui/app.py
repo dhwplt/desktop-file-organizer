@@ -125,6 +125,10 @@ class DesktopOrganizerApp(tk.Tk):
         self.progress = ttk.Progressbar(main_frame, mode='indeterminate')
         self.progress.pack(fill=tk.X, pady=(0, 10))
         
+        # --- Signature ---
+        signature = ttk.Label(main_frame, text="Made by dhwplt", font=("Arial", 8, "italic"), foreground="gray")
+        signature.pack(side=tk.BOTTOM, anchor=tk.SE, pady=(5, 0))
+
         # --- Activity Log ---
         log_frame = ttk.LabelFrame(main_frame, text="Activity Log", padding=5)
         log_frame.pack(fill=tk.BOTH, expand=True)
@@ -135,10 +139,6 @@ class DesktopOrganizerApp(tk.Tk):
         scrollbar = ttk.Scrollbar(log_frame, command=self.log_text.yview)
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
         self.log_text.config(yscrollcommand=scrollbar.set)
-        
-        # --- Signature ---
-        signature = ttk.Label(main_frame, text="Made by dhwplt", font=("Arial", 8, "italic"), foreground="gray")
-        signature.pack(side=tk.BOTTOM, anchor=tk.SE, pady=(5, 0))
         
         self.log_message("Application started. Ready to organize.")
         
