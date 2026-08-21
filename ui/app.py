@@ -136,6 +136,10 @@ class DesktopOrganizerApp(tk.Tk):
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
         self.log_text.config(yscrollcommand=scrollbar.set)
         
+        # --- Signature ---
+        signature = ttk.Label(main_frame, text="Made by dhwplt", font=("Arial", 8, "italic"), foreground="gray")
+        signature.pack(side=tk.BOTTOM, anchor=tk.SE, pady=(5, 0))
+        
         self.log_message("Application started. Ready to organize.")
         
     def browse_dir(self):
